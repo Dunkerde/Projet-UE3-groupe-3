@@ -3,3 +3,16 @@ import requests
 import sqlite3
 import os
 from config import Config
+
+
+app = Flask(__name__)
+app.config.from_object(Config)
+
+
+@app.route("/")
+def accueil():
+    return render_template("main.html")
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
