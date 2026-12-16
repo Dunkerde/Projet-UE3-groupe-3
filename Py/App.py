@@ -4,10 +4,12 @@ import sqlite3
 import os
 from config import Config
 
+def create_app():
+    app = Flask(__name__)
+    app.config.from_object(Config)
+    return app
 
-app = Flask(__name__)
-app.config.from_object(Config)
-
+app = create_app()
 
 @app.route("/")
 def accueil():
