@@ -1,0 +1,223 @@
+/* =========================================================
+   Akinator - styles.css
+   Commun aux 3 pages : accueil, jeu, défi
+   Structure : header > h1 / main / footer
+   ========================================================= */
+
+/* ---------- Variables ---------- */
+:root {
+  --fond: #0b0e14;
+  --fond-2: #131824;
+  --carte: #1a2030;
+  --bord: #2a3347;
+  --texte: #e8ecf3;
+  --texte-doux: #9aa5b8;
+  --accent: #ff4655;   /* rouge */
+  --accent-2: #00d1ff; /* cyan */
+  --rayon: 12px;
+  --ombre: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --transition: 0.18s ease;
+}
+
+/* ---------- Base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--texte);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 70, 85, 0.15), transparent 45%),
+    radial-gradient(circle at 80% 100%, rgba(0, 209, 255, 0.12), transparent 45%),
+    var(--fond);
+}
+
+/* ---------- Header ---------- */
+header {
+  padding: 2.5rem 1rem 1rem;
+  text-align: center;
+}
+
+/* ---------- Mascotte (petit robot à visière, 100 % CSS) ---------- */
+header::before {
+  content: "";
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 0.5rem;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'><line x1='60' y1='8' x2='60' y2='24' stroke='%239aa5b8' stroke-width='4' stroke-linecap='round'/><circle cx='60' cy='8' r='6' fill='%23ff4655'/><rect x='18' y='24' width='84' height='72' rx='24' fill='%231a2030' stroke='%2300d1ff' stroke-width='4'/><rect x='30' y='42' width='60' height='28' rx='14' fill='%230b0e14'/><circle cx='47' cy='56' r='6' fill='%2300d1ff'/><circle cx='73' cy='56' r='6' fill='%2300d1ff'/><path d='M48 80 Q60 88 72 80' stroke='%2300d1ff' stroke-width='4' fill='none' stroke-linecap='round'/><circle cx='100' cy='26' r='14' fill='%23ff4655'/><text x='100' y='32' font-family='Arial' font-weight='bold' font-size='18' text-anchor='middle' fill='white'>?</text><rect x='8' y='50' width='10' height='22' rx='5' fill='%23ff4655'/><rect x='102' y='50' width='10' height='22' rx='5' fill='%23ff4655'/></svg>") no-repeat center / contain;
+  filter: drop-shadow(0 0 14px rgba(0, 209, 255, 0.35));
+  animation: flotter 3s ease-in-out infinite;
+}
+
+@keyframes flotter {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50%      { transform: translateY(-8px) rotate(3deg); }
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+h2 {
+  margin: 0 0 1rem;
+  text-align: center;
+  font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+}
+
+/* ---------- Main ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 720px;
+  margin: 1.5rem auto;
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  animation: apparition 0.3s ease;
+}
+
+@keyframes apparition {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+main p {
+  margin: 0;
+  color: var(--texte-doux);
+  text-align: center;
+}
+
+/* ---------- Boutons et liens-boutons ---------- */
+button,
+a.button {
+  display: inline-block;
+  width: min(320px, 85vw);
+  padding: 1rem 1.5rem;
+  font: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--texte);
+  background: var(--carte);
+  border: 2px solid var(--bord);
+  border-radius: var(--rayon);
+  cursor: pointer;
+  transition: transform var(--transition), background var(--transition),
+    border-color var(--transition), box-shadow var(--transition);
+}
+
+button:hover:not(:disabled),
+a.button:hover {
+  transform: translateY(-2px);
+  border-color: var(--accent-2);
+  box-shadow: 0 0 18px rgba(0, 209, 255, 0.3);
+}
+
+button:active:not(:disabled),
+a.button:active {
+  transform: translateY(0);
+}
+
+button:focus-visible,
+a.button:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* Bouton principal "Play" (rouge) */
+#play-button,
+a.button[href*="jeu"] {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#play-button:hover,
+a.button[href*="jeu"]:hover {
+  background: #ff5f6d;
+  border-color: #ff5f6d;
+  box-shadow: 0 0 22px rgba(255, 70, 85, 0.5);
+}
+
+/* Bouton "Challenge" (contour cyan) */
+a.button[href*="defi"] {
+  background: transparent;
+  border-color: var(--accent-2);
+  color: var(--accent-2);
+}
+
+a.button[href*="defi"]:hover {
+  background: rgba(0, 209, 255, 0.1);
+}
+
+/* Lien "retour au menu" (discret, toujours en bas) */
+a.button[href*="main"] {
+  order: 99;
+  margin-top: 2.5rem;
+  background: transparent;
+  border-color: var(--texte-doux);
+  color: var(--texte-doux);
+  font-size: 0.95rem;
+}
+
+a.button[href*="main"]:hover {
+  color: var(--texte);
+  border-color: var(--texte);
+  box-shadow: none;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  padding: 1rem;
+  text-align: center;
+}
+
+footer p {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--texte-doux);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  header {
+    padding-top: 1.5rem;
+  }
+
+  main {
+    margin: 1rem 0.6rem;
+    width: auto;
+    padding: 1.5rem 1rem;
+  }
+}

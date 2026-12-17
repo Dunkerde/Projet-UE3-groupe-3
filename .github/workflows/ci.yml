@@ -1,0 +1,45 @@
+name: CI DevSecOps
+
+on:
+  push:
+    branches: [main, Dev]
+  pull_request:
+    branches: [main, Dev]
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    name: Gitleaks (secrets)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0          
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  
+
+  python:
+    name: Flake8, Bandit, pip-audit, tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Installer les dépendances
+        run: |
+          pip install -r requirements.txt
+          pip install -r requirements-dev.txt
+      - name: Flake8 (conformité du style)
+        run: flake8 . --max-line-length=120 --exclude=.git,.venv,venv,__pycache__
+      - name: Bandit (SAST, failles dans le code)
+        run: bandit -r . -x ./tests,./.venv,./venv -ll   
+      - name: pip-audit (SCA, failles connues dans les dépendances)
+        run: pip-audit -r requirements.txt
+      - name: Tests de l'algo (sautés tant que le fichier n'existe pas)
+        run: |
+          if [ -f tests/test_akinator.py ]; then pytest tests/test_akinator.py -v; fi
+
