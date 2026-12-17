@@ -3,6 +3,8 @@ import requests
 import sqlite3
 import os
 from config import Config
+from routes_crud import bp as crud_bp
+app.register_blueprint(crud_bp)
 
 
 app = Flask(__name__)
