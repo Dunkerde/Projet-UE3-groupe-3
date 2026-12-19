@@ -7,4 +7,3 @@ class Config:
         "instance",
         "database.sqlite"
     )
-    
