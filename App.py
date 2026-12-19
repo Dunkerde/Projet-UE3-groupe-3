@@ -1,9 +1,8 @@
-from flask import  Flask, abort, config, jsonify, render_template, request
-import requests
-import sqlite3
 import os
-from config import Config
 
+from flask import Flask, render_template
+
+from config import Config
 
 app = Flask(__name__)
 app.config.from_object(Config)
@@ -15,4 +14,4 @@ def accueil():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
