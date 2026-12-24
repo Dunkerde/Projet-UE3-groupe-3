@@ -1,19 +1,41 @@
 <!DOCTYPE html>
-<html lang="en">    
+<html lang="fr">    
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>My Web Page</title>
         <link rel="stylesheet" href="../static/css/main.css">
+        <script src="../static/js/app.js" defer ></script>
     </head>
-    <body>
+    <body data-page = "jeu">
         <header>
             <h1>Akinator</h1>
         </header>
         <main>
-            <p><button id="play-button">Play</button></p>
-            <a href="../templates/main.html" class="button">retour au menu</a>
-            <a href="../templates/defi.html" class="button">Challenge</a>
+        <section id="zone-question">       
+            <p>Question 
+            <span id="compteur">1</span>
+            </p>
+            <h2 id= "question"></h2>
+            <button type="button" id="btn-oui" >OUI</button>
+            <button type="button" id="btn-non" >NON</button>
+            <button type="button" id="btn-jsp" >JE NE SAIS PAS</button>
+        </section>
+        <section id="zone-proposition" hidden>
+            <img id="perso-image" alt="">
+            <h2>C'est <span id ="perso-nom"></span> ?</h2>
+            <button type="button" id="btn-c-est-lui" >OUI , TU AS TROUVE</button>
+            <button type="button" id="btn-pas-lui" >NON, CE N'EST PAS LUI</button>
+        </section>
+        <section id ="zone-fin" hidden>
+            <h2 id ="message-fin">  </h2>
+            <button type="button" id="btn-rejouer" >REJOUER</button>
+        </section>
+        <p id="erreur" hidden></p>
+        
+           
+            <a href="/" class="button">retour au menu</a>
+            <a href="/defi" class="button">Challenge</a>
         </main>
         <footer>
             <p>&copy; 2023 My Web Page. All rights reserved.</p>

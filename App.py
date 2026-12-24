@@ -13,5 +13,15 @@ def accueil():
     return render_template("main.html")
 
 
+@app.route("/jeu")
+def jeu():
+    return render_template("jeu.html")
+
+
+@app.route("/defi")
+def defi():
+    return render_template("defi.html")
+
+
 if __name__ == "__main__":
     app.run(debug=os.environ.get("FLASK_DEBUG") == "1")
