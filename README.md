@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Dunkerde/Projet-UE3-groupe-3/actions/workflows/ci.yml/badge.svg)
 
-> Dernière mise à jour : **19/12/2026**
+> Dernière mise à jour : **25/12/2026**
 
 ## Présentation du projet
 
@@ -52,42 +52,45 @@ Une fois la V1 fusionnée sur `main` :
 
 | Membre | Pseudo GitHub | Rôle | Tâches principales | Branche |
 |---|---|---|---|---|
-| Shaheen | `Waz` | Personne 1 — Algo et routes du jeu | Algorithme de recherche, routes du mode Akinator, `App.py`, tests de l'algo | `feature/back-algo` |
+| Shaine | `Waz` | Personne 1 — Algo et routes du jeu | Algorithme de recherche, routes du mode Akinator, `App.py`, tests de l'algo | `feature/back-algo` |
 | Alexis | `Fantome` | Personne 2 — Base de données et Docker | Base MySQL, `db.py`, API CRUD, Dockerfile et Docker Compose | `feature/bdd-docker` |
 | Ulysse Sonnet | `Dunkerde` | Personne 3 — Front, CI/CD et README | Pages HTML, CSS, JavaScript, pipeline CI/CD, README | `feature/front-js` |
-| Ali | _À compléter_ | Personne 4 — Mode inverse | Routes du mode inverse et leurs tests, images et descriptions des 20 personnages | `feature/mode-inverse` |
+| Ali | `aliguardia` | Personne 4 — Mode inverse | Routes du mode inverse et leurs tests, images et descriptions des 20 personnages | `feature/mode-inverse` |
 
-## Avancement au 19/12/2026
+## Avancement au 25/12/2026
+
+Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 
 ### Phase 1 — Mise en route
 
 | Tâche | Qui | Statut |
 |---|---|---|
 | Nettoyage du dépôt | Ulysse | ✅ Fait |
-| Configuration (`config.py`, `requirements.txt`) | Alexis | ✅ Fait |
-| Page d'accueil et route `/` | Ulysse, Shaheen | ✅ Fait |
+| Configuration MySQL (`config.py`, `requirements.txt`) | Alexis | 🚧 En cours, sur `feature/bdd-docker` |
+| Page d'accueil et routes `/`, `/jeu` et `/defi` | Ulysse, Shaine | ✅ Fait |
 | CI étape 1 : Gitleaks, Flake8, Bandit, pip-audit | Ulysse | ✅ Fait |
-| Algorithme : filtrage des personnages | Shaheen | 🚧 En cours |
+| Algorithme : filtrage des personnages | Shaine | 🚧 En cours, sur `feature/back-algo` |
 | Images et descriptions des 20 personnages | Ali | ⏳ À faire |
 
 ### Phase 2 — Première partie jouable
 
 | Tâche | Qui | Statut |
 |---|---|---|
-| Base MySQL et `db.py` | Alexis | 🚧 En cours |
-| Routes `/api/game/start` et `/api/game/answer` | Shaheen | ⏳ À faire |
-| Page `jeu.html` et JavaScript du mode Akinator | Ulysse | 🚧 En cours |
+| Base MySQL et `db.py` | Alexis | 🚧 En cours, sur `feature/bdd-docker` |
+| Routes `/api/game/start` et `/api/game/answer` | Shaine | ⏳ À faire |
+| Page `jeu.html` et JavaScript du mode Akinator | Ulysse | ✅ Fait, avec de fausses réponses en attendant l'API |
+| Brancher `jeu.html` sur l'API | Ulysse | ⏳ À faire, attend les routes du jeu |
 
 ### Phase 3 — V1 complète
 
 | Tâche | Qui | Statut |
 |---|---|---|
-| Docker Compose complet (Flask + MySQL) | Alexis | ⏳ À faire |
-| Routes CRUD et leurs tests | Alexis | 🚧 En cours |
+| Docker Compose complet (Flask + MySQL) | Alexis | 🚧 En cours : Flask est prêt, MySQL à ajouter |
+| Routes CRUD et leurs tests | Alexis | 🚧 En cours, sur `feature/bdd-docker` |
 | Routes du mode inverse et leurs tests | Ali | ⏳ À faire |
 | Page `defi.html` et JavaScript du mode inverse | Ulysse | ⏳ À faire |
 | CI étape 2 : Trivy, Syft & Grype, ZAP | Ulysse | ⏳ À faire |
-| CSS et images | Ulysse | ⏳ À faire |
+| CSS et images | Ulysse | 🚧 En cours : le CSS de base est fait |
 
 ## Prochaines étapes
 
@@ -95,12 +98,12 @@ Le chemin critique passe par la phase 2 : chaque tâche débloque la suivante.
 
 | Ordre | Étape | Qui | Débloque | Échéance |
 |---|---|---|---|---|
-| 1 | Livrer `db.py` et la base MySQL | Alexis | Shaheen | _À compléter_ |
-| 2 | Écrire les routes du mode Akinator | Shaheen | Ulysse | _À compléter_ |
-| 3 | Brancher `jeu.html` sur l'API | Ulysse | Partie jouable | _À compléter_ |
-| 4 | Jouer une partie complète sur `Dev` | Tous | Phase 3 | _À compléter_ |
-| En parallèle | Routes du mode inverse | Ali | Page `defi.html` | _À compléter_ |
-| En parallèle | Images et descriptions des personnages | Ali | Alexis, Ulysse | _À compléter_ |
+| 1 | Livrer `db.py` et la base MySQL | Alexis | Shaine | À définir avec le groupe |
+| 2 | Écrire les routes du mode Akinator | Shaine | Ulysse | À définir avec le groupe |
+| 3 | Brancher `jeu.html` sur l'API | Ulysse | Partie jouable | À définir avec le groupe |
+| 4 | Jouer une partie complète sur `Dev` | Tous | Phase 3 | À définir avec le groupe |
+| En parallèle | Routes du mode inverse | Ali | Page `defi.html` | À définir avec le groupe |
+| En parallèle | Images et descriptions des personnages | Ali | Alexis, Ulysse | À définir avec le groupe |
 
 ## Organisation et vérifications
 
@@ -155,9 +158,9 @@ Flask (App.py + blueprints)  ──►  MySQL
 
 ```
 Projet-UE3-groupe-3/
-├── App.py                 # point d'entrée, branche les routes            (Shaheen)
-├── akinator.py            # algorithme du mode Akinator                     (Shaheen)
-├── routes_jeu.py          # routes du mode Akinator                         (Shaheen)
+├── App.py                 # point d'entrée, branche les routes            (Shaine)
+├── akinator.py            # algorithme du mode Akinator                     (Shaine)
+├── routes_jeu.py          # routes du mode Akinator                         (Shaine)
 ├── routes_inverse.py      # routes du mode inverse                          (Ali)
 ├── config.py              # lit le .env                                     (Alexis)
 ├── db.py                  # connexion MySQL                                 (Alexis)
@@ -306,7 +309,9 @@ Dans le navigateur, l'onglet **Réseau** des outils de développement montre cha
 | Problème | Solution |
 |---|---|
 | La CI échouait sur Flake8 à cause d'espaces en fin de fichier (`W293`, `W292`) | Correction de `App.py` et `config.py`, et `flake8 .` lancé en local avant chaque push |
-| _À compléter_ | _À compléter_ |
+| Les boutons menaient à `../templates/jeu.html` et donnaient une erreur 404 : Flask ne donne pas accès au dossier `templates/` | Ajout des routes `/jeu` et `/defi` dans `App.py`, et liens vers ces routes |
+| Le front dépendait de l'API, qui n'était pas encore prête | La fonction `api()` renvoie de fausses réponses au format prévu ; il n'y aura que cette fonction à changer |
+| Avec le bouton Rejouer, les clics risquaient d'être branchés plusieurs fois et d'envoyer plusieurs réponses | Les boutons sont branchés une seule fois au chargement, à part de `initJeu()` |
 
 ## Améliorations possibles
 
@@ -319,4 +324,4 @@ Dans le navigateur, l'onglet **Réseau** des outils de développement montre cha
 
 Les consignes autorisent l'IA uniquement pour le CSS.
 
-_À compléter : ce pour quoi l'IA a été utilisée._
+Nous avons utilisé l'IA pour le CSS et pour l'aide à l'écriture de ce README.
