@@ -15,7 +15,9 @@ document.addEventListener("DOMContentLoaded", () => {
   if (page === "jeu") {
     brancherBoutonJeu()
     initJeu();}
-  if (page === "defi") initDefi();
+  if (page === "defi") {
+    brancherBoutonDefi()
+    initDefi();}
 });
 
 
@@ -40,6 +42,14 @@ async function api(methode,url,donnees){
             { id : 8 , nom : "Sage" , jeu : "Valorant" , image : "img/sage.png"},
             { id : 9 , nom : "Ghost" , jeu : "Call of Duty" , image : "img/ghost.png"}
         ]
+    if (url === "/api/reverse/ask")
+        return { reponse : "oui" , nb_questions : 1  }
+    if (url === "/api/reverse/guess" && donnees.personnage_id === 7 )
+        return { gagne : true , nb_questions : 1}
+    if (url === "/api/reverse/guess")
+        return { gagne : false}
+    if (url === "/api/reverse/giveup")
+        return { personnage : { id : 7 , nom : "Jett" , jeu : "Valorant" , image : "img/jett.png"}}
 }
 
 function afficherQuestion(question,numero){
@@ -87,8 +97,12 @@ function afficherProposition(perso){
 
 function afficherFin(message){
     document.getElementById("message-fin").textContent = message
-    document.getElementById("zone-question").hidden = true
-    document.getElementById("zone-proposition").hidden = true
+    if (document.body.dataset.page === "jeu"){
+        document.getElementById("zone-question").hidden = true
+        document.getElementById("zone-proposition").hidden = true
+    } else {
+        document.getElementById("zone-jeu").hidden = true
+    }
     document.getElementById("zone-fin").hidden = false
 }
 
@@ -106,9 +120,78 @@ async function initDefi(){
     document.getElementById("compteur").textContent = 0
     document.getElementById("liste-questions").textContent = ""
     document.getElementById("historique").textContent = ""
+    document.getElementById("grille-persos").textContent = ""
+    document.getElementById("choix-perso").textContent = ""
     await api ("POST" , "/api/reverse/start")
     const questions = await api ("GET" , "/api/questions")
     for (const question of questions){
         creerBoutonQuestion(question)
     }
+    const persos = await api ("GET", "/api/characters")
+    for (const perso of persos){
+        creerCartePerso(perso)
+        creerOptionPerso(perso)
+    }
+}
+
+
+function creerCartePerso(perso){
+    const carte = document.createElement("button")
+    carte.type = "button"
+    carte.className = "carte-perso"
+
+    const photo = document.createElement("img")
+    photo.src = "/static/" + perso.image
+    photo.alt = ""
+
+    const titre = document.createElement("span")
+    titre.textContent = perso.nom
+
+    carte.append(photo, titre)
+    carte.addEventListener("click", () => griserPerso(carte))
+    document.getElementById("grille-persos").append(carte)
+}
+
+function griserPerso(carte){
+    carte.classList.toggle("grise")
+}
+
+async function poserQuestion(id,button){
+    button.disabled = true 
+    const donnees = await api("POST","/api/reverse/ask",{question_id: id})
+    document.getElementById("compteur").textContent = donnees.nb_questions
+    const ligne = document.createElement("li")
+    ligne.textContent = button.textContent + " : " + donnees.reponse
+    document.getElementById("historique").append(ligne)
+}
+
+function creerOptionPerso(perso){
+    const option = document.createElement("option")
+    option.value = perso.id
+    option.textContent = perso.nom
+    document.getElementById("choix-perso").append(option)
+}
+
+async function abandonner(){
+    const donnees = await api("POST" , "/api/reverse/giveup")
+    afficherFin("C'était : " + donnees.personnage.nom)
+}
+
+function brancherBoutonDefi(){
+    document.getElementById("btn-abandon").addEventListener("click" , () => {abandonner()})
+    document.getElementById("btn-rejouer").addEventListener("click" , () => {initDefi()})
+    document.getElementById("btn-proposer").addEventListener("click" , () => {proposerPerso()})
+}
+
+async function proposerPerso() {
+    const idPerso = Number(document.getElementById("choix-perso").value)
+    const donnees = await api("POST" , "/api/reverse/guess" , {personnage_id : idPerso})
+    if (donnees.gagne === true){
+        afficherFin("Gagné !")
+    } else {
+        const ligne = document.createElement("li")
+        ligne.textContent = "Raté ce n'est pas lui"
+        document.getElementById("historique").append(ligne)
+    }
+    
 }
