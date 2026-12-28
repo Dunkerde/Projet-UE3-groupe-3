@@ -26,6 +26,20 @@ async function api(methode,url,donnees){
         return {proposition: { id : 7 , nom : "Jett" , jeu : "Valorant" , image : "img/jett.png"}}
     if (url === "/api/game/answer")
         return { question: { id : 4 , texte :"Est-ce un homme ?"}, numero : 2}
+    if (url === "/api/reverse/start")
+        return {ok : true}
+    if (url === "/api/questions")
+        return [
+            { id : 1 , texte : "Est-ce une femme ?"},
+            { id : 2 , texte : "Porte-t-il un masque ?"},
+            { id : 3 , texte : "Vient-il de Valorant ?"}
+        ]
+    if (url === "/api/characters")
+        return [
+            { id : 7 , nom : "Jett" , jeu : "Valorant" , image : "img/jett.png"},
+            { id : 8 , nom : "Sage" , jeu : "Valorant" , image : "img/sage.png"},
+            { id : 9 , nom : "Ghost" , jeu : "Call of Duty" , image : "img/ghost.png"}
+        ]
 }
 
 function afficherQuestion(question,numero){
@@ -76,4 +90,25 @@ function afficherFin(message){
     document.getElementById("zone-question").hidden = true
     document.getElementById("zone-proposition").hidden = true
     document.getElementById("zone-fin").hidden = false
+}
+
+function creerBoutonQuestion(question) {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = question.texte;
+    bouton.addEventListener("click", () => poserQuestion(question.id, bouton));
+    document.getElementById("liste-questions").append(bouton);
+}
+
+async function initDefi(){
+    document.getElementById("zone-jeu").hidden = false
+    document.getElementById("zone-fin").hidden = true
+    document.getElementById("compteur").textContent = 0
+    document.getElementById("liste-questions").textContent = ""
+    document.getElementById("historique").textContent = ""
+    await api ("POST" , "/api/reverse/start")
+    const questions = await api ("GET" , "/api/questions")
+    for (const question of questions){
+        creerBoutonQuestion(question)
+    }
 }
