@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Dunkerde/Projet-UE3-groupe-3/actions/workflows/ci.yml/badge.svg)
 
-> Dernière mise à jour : **25/12/2026**
+> Dernière mise à jour : **28/12/2026**
 
 ## Présentation du projet
 
@@ -57,7 +57,7 @@ Une fois la V1 fusionnée sur `main` :
 | Ulysse Sonnet | `Dunkerde` | Personne 3 — Front, CI/CD et README | Pages HTML, CSS, JavaScript, pipeline CI/CD, README | `feature/front-js` |
 | Ali | `aliguardia` | Personne 4 — Mode inverse | Routes du mode inverse et leurs tests, images et descriptions des 20 personnages | `feature/mode-inverse` |
 
-## Avancement au 25/12/2026
+## Avancement au 28/12/2026
 
 Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 
@@ -88,9 +88,10 @@ Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 | Docker Compose complet (Flask + MySQL) | Alexis | 🚧 En cours : Flask est prêt, MySQL à ajouter |
 | Routes CRUD et leurs tests | Alexis | 🚧 En cours, sur `feature/bdd-docker` |
 | Routes du mode inverse et leurs tests | Ali | ⏳ À faire |
-| Page `defi.html` et JavaScript du mode inverse | Ulysse | ⏳ À faire |
+| Page `defi.html` et JavaScript du mode inverse | Ulysse | ✅ Fait, avec de fausses réponses en attendant l'API |
+| Brancher `defi.html` sur l'API | Ulysse | ⏳ À faire, attend les routes du mode inverse et du CRUD |
 | CI étape 2 : Trivy, Syft & Grype, ZAP | Ulysse | ⏳ À faire |
-| CSS et images | Ulysse | 🚧 En cours : le CSS de base est fait |
+| CSS des pages | Ulysse | 🚧 En cours : le CSS de base et les cartes du mode inverse sont faits |
 
 ## Prochaines étapes
 
@@ -102,7 +103,7 @@ Le chemin critique passe par la phase 2 : chaque tâche débloque la suivante.
 | 2 | Écrire les routes du mode Akinator | Shaine | Ulysse | À définir avec le groupe |
 | 3 | Brancher `jeu.html` sur l'API | Ulysse | Partie jouable | À définir avec le groupe |
 | 4 | Jouer une partie complète sur `Dev` | Tous | Phase 3 | À définir avec le groupe |
-| En parallèle | Routes du mode inverse | Ali | Page `defi.html` | À définir avec le groupe |
+| En parallèle | Routes du mode inverse | Ali | Brancher `defi.html` sur l'API | À définir avec le groupe |
 | En parallèle | Images et descriptions des personnages | Ali | Alexis, Ulysse | À définir avec le groupe |
 
 ## Organisation et vérifications
@@ -118,6 +119,7 @@ feature/*  ──►  Dev  ──►  main
 - Une tâche compte comme livrée quand sa PR est **fusionnée sur `Dev`**, pas seulement poussée.
 - Une fois une PR fusionnée, on prévient sur Discord les membres qu'elle débloque.
 - `main` ne reçoit que la V1 complète, testée par tout le groupe.
+- `main` et `Dev` sont protégées.
 
 ### Vérifications avant chaque fusion
 
