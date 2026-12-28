@@ -1,18 +1,37 @@
 <!DOCTYPE html>
-<html lang="en">    
+<html lang="fr">    
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>My Web Page</title>
         <link rel="stylesheet" href="../static/css/main.css">
+        <script src="../static/js/app.js" defer ></script>
     </head>
-    <body>
+    <body data-page = "defi">
         <header>
             <h1>Akinator</h1>
         </header>
         <main>
-            <p>This is a simple web page.</p>
-        </main>
+            <section id ="zone-jeu">
+                <p> Questions posees 
+                    <span id = "compteur">0</span>
+                </p>
+                <div id = "liste-questions"></div>
+                <ul id ="historique"></ul>
+                <div id = "grille-persos"></div>
+                <select id ="choix-perso"></select>
+                <button type ="button" id = "btn-proposer"> C'est lui </button>
+                <button type ="button" id= "btn-abandon"> J'abandonne</button>
+
+            </section>      
+            <section id = "zone-fin" hidden>
+                <h2 id ="message-fin">  </h2>
+                <button type="button" id="btn-rejouer" >REJOUER</button>
+
+            </section>
+            <p id="erreur" hidden></p>
+            <a href="/" class="button">retour au menu</a>    
+            </main>
         <footer>
             <p>&copy; 2023 My Web Page. All rights reserved.</p>
         </footer>

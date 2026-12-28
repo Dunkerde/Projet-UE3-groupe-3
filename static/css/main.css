@@ -221,3 +221,29 @@ footer p {
     padding: 1.5rem 1rem;
   }
 }
+/* ---------- Mode inverse : cartes des personnages ---------- */
+#grille-persos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.carte-perso {
+  width: 100%;
+  padding: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.carte-perso img {
+  display: block;
+  width: 100%;
+  height: 90px;
+  object-fit: cover;
+  margin-bottom: 0.4rem;
+}
+
+.carte-perso.grise {
+  opacity: 0.3;
+  filter: grayscale(1);
+}
