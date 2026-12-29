@@ -3,9 +3,11 @@ import os
 from flask import Flask, render_template
 
 from config import Config
+from routes_inverse import bp as inverse_bp
 
 app = Flask(__name__)
 app.config.from_object(Config)
+app.register_blueprint(inverse_bp)
 
 
 @app.route("/")
