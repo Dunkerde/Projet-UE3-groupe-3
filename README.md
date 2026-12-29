@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Dunkerde/Projet-UE3-groupe-3/actions/workflows/ci.yml/badge.svg)
 
-> Dernière mise à jour : **28/12/2026**
+> Dernière mise à jour : **29/12/2026**
 
 ## Présentation du projet
 
@@ -57,7 +57,7 @@ Une fois la V1 fusionnée sur `main` :
 | Ulysse Sonnet | `Dunkerde` | Personne 3 — Front, CI/CD et README | Pages HTML, CSS, JavaScript, pipeline CI/CD, README | `feature/front-js` |
 | Ali | `aliguardia` | Personne 4 — Mode inverse | Routes du mode inverse et leurs tests, images et descriptions des 20 personnages | `feature/mode-inverse` |
 
-## Avancement au 28/12/2026
+## Avancement au 29/12/2026
 
 Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 
@@ -87,9 +87,9 @@ Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 |---|---|---|
 | Docker Compose complet (Flask + MySQL) | Alexis | 🚧 En cours : Flask est prêt, MySQL à ajouter |
 | Routes CRUD et leurs tests | Alexis | 🚧 En cours, sur `feature/bdd-docker` |
-| Routes du mode inverse et leurs tests | Ali | ⏳ À faire |
+| Routes du mode inverse et leurs tests | Ulysse, Ali | 🚧 En cours : les 4 routes sont écrites avec 3 personnages, les tests et la base sont à ajouter |
 | Page `defi.html` et JavaScript du mode inverse | Ulysse | ✅ Fait, avec de fausses réponses en attendant l'API |
-| Brancher `defi.html` sur l'API | Ulysse | ⏳ À faire, attend les routes du mode inverse et du CRUD |
+| Brancher `defi.html` sur l'API | Ulysse | ⏳ À faire ; les listes de questions et de personnages attendent le CRUD |
 | CI étape 2 : Trivy, Syft & Grype, ZAP | Ulysse | ⏳ À faire |
 | CSS des pages | Ulysse | 🚧 En cours : le CSS de base et les cartes du mode inverse sont faits |
 
@@ -103,7 +103,7 @@ Le chemin critique passe par la phase 2 : chaque tâche débloque la suivante.
 | 2 | Écrire les routes du mode Akinator | Shaine | Ulysse | À définir avec le groupe |
 | 3 | Brancher `jeu.html` sur l'API | Ulysse | Partie jouable | À définir avec le groupe |
 | 4 | Jouer une partie complète sur `Dev` | Tous | Phase 3 | À définir avec le groupe |
-| En parallèle | Routes du mode inverse | Ali | Brancher `defi.html` sur l'API | À définir avec le groupe |
+| En parallèle | Routes du mode inverse | Ulysse, Ali | Brancher `defi.html` sur l'API | À définir avec le groupe |
 | En parallèle | Images et descriptions des personnages | Ali | Alexis, Ulysse | À définir avec le groupe |
 
 ## Organisation et vérifications
@@ -163,7 +163,7 @@ Projet-UE3-groupe-3/
 ├── App.py                 # point d'entrée, branche les routes            (Shaine)
 ├── akinator.py            # algorithme du mode Akinator                     (Shaine)
 ├── routes_jeu.py          # routes du mode Akinator                         (Shaine)
-├── routes_inverse.py      # routes du mode inverse                          (Ali)
+├── routes_inverse.py      # routes du mode inverse                          (Ulysse, Ali)
 ├── config.py              # lit le .env                                     (Alexis)
 ├── db.py                  # connexion MySQL                                 (Alexis)
 ├── routes_crud.py         # CRUD des personnages et des questions           (Alexis)
