@@ -22,14 +22,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 async function api(methode,url,donnees){
+    if (url.startsWith("/api/reverse")){
+        const reponse = await fetch(url, {
+            method: methode,
+            headers: {  "Content-type": "application/json"},
+            body: JSON.stringify(donnees)
+        })
+        return await reponse.json()
+    }
     if (url === "/api/game/start")
         return { question: { id : 3 , texte :"Est-ce une femme ?"}, numero :1}
     if (url === "/api/game/answer" && donnees.question_id === 4)
         return {proposition: { id : 7 , nom : "Jett" , jeu : "Valorant" , image : "img/jett.png"}}
     if (url === "/api/game/answer")
         return { question: { id : 4 , texte :"Est-ce un homme ?"}, numero : 2}
-    if (url === "/api/reverse/start")
-        return {ok : true}
     if (url === "/api/questions")
         return [
             { id : 1 , texte : "Est-ce une femme ?"},
@@ -42,14 +48,7 @@ async function api(methode,url,donnees){
             { id : 8 , nom : "Sage" , jeu : "Valorant" , image : "img/sage.png"},
             { id : 9 , nom : "Ghost" , jeu : "Call of Duty" , image : "img/ghost.png"}
         ]
-    if (url === "/api/reverse/ask")
-        return { reponse : "oui" , nb_questions : 1  }
-    if (url === "/api/reverse/guess" && donnees.personnage_id === 7 )
-        return { gagne : true , nb_questions : 1}
-    if (url === "/api/reverse/guess")
-        return { gagne : false}
-    if (url === "/api/reverse/giveup")
-        return { personnage : { id : 7 , nom : "Jett" , jeu : "Valorant" , image : "img/jett.png"}}
+    
 }
 
 function afficherQuestion(question,numero){
