@@ -21,6 +21,12 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 
+function afficherErreur(message){
+    const zone = document.getElementById("erreur")
+    zone.textContent = message
+    zone.hidden = false
+}
+
 async function api(methode,url,donnees){
     if (url.startsWith("/api/reverse")){
         const reponse = await fetch(url, {
@@ -28,7 +34,13 @@ async function api(methode,url,donnees){
             headers: {  "Content-type": "application/json"},
             body: JSON.stringify(donnees)
         })
-        return await reponse.json()
+        const contenu = await reponse.json()
+        if (!reponse.ok){
+            afficherErreur(contenu.erreur)
+            throw new Error(contenu.erreur)
+        }
+        document.getElementById("erreur").hidden = true
+        return contenu
     }
     if (url === "/api/game/start")
         return { question: { id : 3 , texte :"Est-ce une femme ?"}, numero :1}
