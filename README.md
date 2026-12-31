@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Dunkerde/Projet-UE3-groupe-3/actions/workflows/ci.yml/badge.svg)
 
-> Dernière mise à jour : **29/12/2026**
+> Dernière mise à jour : **31/12/2026**
 
 ## Présentation du projet
 
@@ -57,7 +57,7 @@ Une fois la V1 fusionnée sur `main` :
 | Ulysse Sonnet | `Dunkerde` | Personne 3 — Front, CI/CD et README | Pages HTML, CSS, JavaScript, pipeline CI/CD, README | `feature/front-js` |
 | Ali | `aliguardia` | Personne 4 — Mode inverse | Routes du mode inverse et leurs tests, images et descriptions des 20 personnages | `feature/mode-inverse` |
 
-## Avancement au 29/12/2026
+## Avancement au 31/12/2026
 
 Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 
@@ -87,9 +87,9 @@ Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 |---|---|---|
 | Docker Compose complet (Flask + MySQL) | Alexis | 🚧 En cours : Flask est prêt, MySQL à ajouter |
 | Routes CRUD et leurs tests | Alexis | 🚧 En cours, sur `feature/bdd-docker` |
-| Routes du mode inverse et leurs tests | Ulysse, Ali | 🚧 En cours : les 4 routes sont écrites avec 3 personnages, les tests et la base sont à ajouter |
-| Page `defi.html` et JavaScript du mode inverse | Ulysse | ✅ Fait, avec de fausses réponses en attendant l'API |
-| Brancher `defi.html` sur l'API | Ulysse | ⏳ À faire ; les listes de questions et de personnages attendent le CRUD |
+| Routes du mode inverse et leurs tests | Ulysse, Ali | 🚧 En cours : les 4 routes et leurs 3 tests sont faits avec 3 personnages, la base est à brancher |
+| Page `defi.html` et JavaScript du mode inverse | Ulysse | ✅ Fait |
+| Brancher `defi.html` sur l'API | Ulysse | 🚧 En cours : les 4 routes du mode inverse sont branchées, les listes de questions et de personnages attendent le CRUD |
 | CI étape 2 : Trivy, Syft & Grype, ZAP | Ulysse | ⏳ À faire |
 | CSS des pages | Ulysse | 🚧 En cours : le CSS de base et les cartes du mode inverse sont faits |
 
@@ -103,7 +103,7 @@ Le chemin critique passe par la phase 2 : chaque tâche débloque la suivante.
 | 2 | Écrire les routes du mode Akinator | Shaine | Ulysse | À définir avec le groupe |
 | 3 | Brancher `jeu.html` sur l'API | Ulysse | Partie jouable | À définir avec le groupe |
 | 4 | Jouer une partie complète sur `Dev` | Tous | Phase 3 | À définir avec le groupe |
-| En parallèle | Routes du mode inverse | Ulysse, Ali | Brancher `defi.html` sur l'API | À définir avec le groupe |
+| Après l'étape 1 | Brancher le mode inverse sur la base | Ulysse, Ali | Mode inverse avec les 20 personnages | À définir avec le groupe |
 | En parallèle | Images et descriptions des personnages | Ali | Alexis, Ulysse | À définir avec le groupe |
 
 ## Organisation et vérifications
@@ -126,12 +126,12 @@ feature/*  ──►  Dev  ──►  main
 | Vérification | Comment | Qui |
 |---|---|---|
 | Relecture du code | La PR est relue et approuvée par un autre membre | Un membre autre que l'auteur |
-| Test en local avant la PR | `flake8 .` et `bandit -r . -ll` | L'auteur de la PR |
+| Test en local avant la PR | `flake8 .`, `bandit -r . -ll` et `python -m pytest tests` | L'auteur de la PR |
 | Aucun secret dans le code | Gitleaks, sur tout l'historique Git | CI automatique |
 | Style Python | Flake8 (lignes de 120 caractères maximum) | CI automatique |
 | Failles dans le code | Bandit | CI automatique |
 | Failles dans les dépendances | pip-audit | CI automatique |
-| Tests de l'algorithme | pytest | CI automatique |
+| Tests du mode inverse, puis de l'algorithme | pytest | CI automatique |
 | Failles de l'image Docker | Trivy, Syft & Grype | CI automatique (étape 2) |
 | Attaque de l'application en marche | ZAP | CI automatique (étape 2) |
 
@@ -273,7 +273,7 @@ La pipeline est dans `.github/workflows/ci.yml`. Elle se lance à chaque push et
 | Style | Flake8 | conformité du code Python (PEP 8, 120 caractères) | oui |
 | SAST | Bandit | failles dans le code Python (SQL en f-string, `debug=True`…) | oui |
 | SCA | pip-audit | failles connues dans les dépendances | oui |
-| Tests | pytest | algorithme du mode Akinator | oui |
+| Tests | pytest | tous les tests du dossier `tests/` : mode inverse pour l'instant, algorithme et CRUD ensuite | oui |
 | Image | Trivy, Syft & Grype | failles de l'image Docker, inventaire (SBOM) | oui |
 | DAST | ZAP | attaque l'application pendant qu'elle tourne | non, produit un rapport |
 | CD | Docker Hub | publie l'image (facultatif, `main` seulement) | — |
@@ -312,7 +312,7 @@ Dans le navigateur, l'onglet **Réseau** des outils de développement montre cha
 |---|---|
 | La CI échouait sur Flake8 à cause d'espaces en fin de fichier (`W293`, `W292`) | Correction de `App.py` et `config.py`, et `flake8 .` lancé en local avant chaque push |
 | Les boutons menaient à `../templates/jeu.html` et donnaient une erreur 404 : Flask ne donne pas accès au dossier `templates/` | Ajout des routes `/jeu` et `/defi` dans `App.py`, et liens vers ces routes |
-| Le front dépendait de l'API, qui n'était pas encore prête | La fonction `api()` renvoie de fausses réponses au format prévu ; il n'y aura que cette fonction à changer |
+| Le front dépendait de l'API, qui n'était pas encore prête | La fonction `api()` renvoie de fausses réponses au format prévu ; il n'y a que cette fonction à changer, c'est déjà fait pour le mode inverse |
 | Avec le bouton Rejouer, les clics risquaient d'être branchés plusieurs fois et d'envoyer plusieurs réponses | Les boutons sont branchés une seule fois au chargement, à part de `initJeu()` |
 
 ## Améliorations possibles
