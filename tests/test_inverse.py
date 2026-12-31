@@ -22,3 +22,12 @@ def test_partie_complete(monkeypatch):
     assert bravo.get_json() == {"gagne": True, "nb_questions": 1}
     apres = client.post("/api/reverse/ask", json={"question_id": 1})
     assert apres.status_code == 404
+
+
+def test_secret(monkeypatch):
+    monkeypatch.setattr(routes_inverse, "choisir_perso", lambda persos: persos[2])
+    client = app.test_client()
+    debut = client.post("/api/reverse/start")
+    question = client.post("/api/reverse/ask", json={"question_id": 1})
+    assert "Ghost" not in debut.get_data(as_text=True)
+    assert "Ghost" not in question.get_data(as_text=True)
