@@ -247,3 +247,14 @@ footer p {
   opacity: 0.3;
   filter: grayscale(1);
 }
+
+/* ---------- Mode Akinator : image du personnage propose ---------- */
+#perso-image {
+  display: block;
+  width: min(240px, 70vw);
+  aspect-ratio: 1;
+  object-fit: cover;
+  margin: 1rem auto;
+  border: 2px solid var(--bord);
+  border-radius: var(--rayon);
+}
