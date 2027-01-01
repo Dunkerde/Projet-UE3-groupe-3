@@ -42,3 +42,18 @@ jobs:
       - name: Tests (pytest)
         run: python -m pytest tests -v
 
+  image:
+    name: Trivy (akinator)
+    runs-on: ubuntu-latest
+    needs: [secrets, python]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construire l'image
+        run: docker build -t akinator:test .
+      - name: Trivy (failles de l'image)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: akinator:test
+          severity: CRITICAL,HIGH
+          ignore-unfixed: true
+          exit-code: 1
