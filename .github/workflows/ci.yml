@@ -43,7 +43,7 @@ jobs:
         run: python -m pytest tests -v
 
   image:
-    name: Trivy (akinator)
+    name: Trivy, Syft & Grype (akinator)
     runs-on: ubuntu-latest
     needs: [secrets, python]
     steps:
@@ -57,3 +57,16 @@ jobs:
           severity: CRITICAL,HIGH
           ignore-unfixed: true
           exit-code: 1
+      - name: Syft (inventaire)
+        uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
+        with:
+          image: akinator:test
+          artifact-name: inventaire-akinator.spdx.json
+          output-file: inventaire.spdx.json
+      - name: Grype (failles de l'inventaire)
+        uses: anchore/scan-action@11983a512817154c80a9db660c1a184be7513ed6 # v7.4.3
+        with:
+          sbom: inventaire.spdx.json
+          severity-cutoff: critical,high
+          only-fixed: true
+          output-format: table
