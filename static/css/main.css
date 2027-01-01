@@ -6,6 +6,7 @@
 
 /* ---------- Variables ---------- */
 :root {
+  color-scheme: dark;   /* barres de defilement sombres */
   --fond: #0b0e14;
   --fond-2: #131824;
   --carte: #1a2030;
@@ -14,6 +15,8 @@
   --texte-doux: #9aa5b8;
   --accent: #ff4655;   /* rouge */
   --accent-2: #00d1ff; /* cyan */
+  --oui: #2ee59d;      /* vert */
+  --doute: #ffc247;    /* jaune */
   --rayon: 12px;
   --ombre: 0 8px 24px rgba(0, 0, 0, 0.45);
   --transition: 0.18s ease;
@@ -156,33 +159,35 @@ button:disabled {
   cursor: not-allowed;
 }
 
-/* Bouton principal "Play" (rouge) */
-#play-button,
+/* Bouton principal "Jouer" (rouge) */
+#btn-akinator,
 a.button[href*="jeu"] {
   background: var(--accent);
   border-color: var(--accent);
 }
 
-#play-button:hover,
+#btn-akinator:hover,
 a.button[href*="jeu"]:hover {
   background: #ff5f6d;
   border-color: #ff5f6d;
   box-shadow: 0 0 22px rgba(255, 70, 85, 0.5);
 }
 
-/* Bouton "Challenge" (contour cyan) */
+/* Bouton "Défi" (contour cyan) */
+#btn-inverse,
 a.button[href*="defi"] {
   background: transparent;
   border-color: var(--accent-2);
   color: var(--accent-2);
 }
 
+#btn-inverse:hover,
 a.button[href*="defi"]:hover {
   background: rgba(0, 209, 255, 0.1);
 }
 
 /* Lien "retour au menu" (discret, toujours en bas) */
-a.button[href*="main"] {
+a.button[href="/"] {
   order: 99;
   margin-top: 2.5rem;
   background: transparent;
@@ -191,7 +196,7 @@ a.button[href*="main"] {
   font-size: 0.95rem;
 }
 
-a.button[href*="main"]:hover {
+a.button[href="/"]:hover {
   color: var(--texte);
   border-color: var(--texte);
   box-shadow: none;
@@ -221,12 +226,94 @@ footer p {
     padding: 1.5rem 1rem;
   }
 }
+
+/* ---------- Mode inverse : disposition de la page ---------- */
+body[data-page="defi"] main {
+  max-width: 960px;
+}
+
+/* 6 colonnes : questions et historique en prennent 3, les actions 2 */
+#zone-jeu {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+#zone-jeu > p,
+#grille-persos {
+  grid-column: 1 / -1;
+}
+
+#liste-questions,
+#historique {
+  grid-column: span 3;
+}
+
+#choix-perso,
+#btn-proposer,
+#btn-abandon {
+  grid-column: span 2;
+  width: 100%;
+}
+
+#zone-jeu #compteur {
+  color: var(--accent-2);
+  font-weight: 700;
+}
+
+/* ---------- Mode inverse : questions et historique ---------- */
+#liste-questions,
+#historique {
+  height: 300px;
+  margin: 0;
+  padding: 0.8rem;
+  overflow-y: auto;
+  background: var(--fond-2);
+  border: 2px solid var(--bord);
+  border-radius: var(--rayon);
+}
+
+#liste-questions button {
+  display: block;
+  width: 100%;
+  padding: 0.7rem 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-align: left;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+#liste-questions button + button {
+  margin-top: 0.5rem;
+}
+
+#historique {
+  list-style: none;
+}
+
+#historique li {
+  padding: 0.5rem 0.8rem;
+  border-left: 3px solid var(--accent-2);
+}
+
+#historique li + li {
+  margin-top: 0.5rem;
+}
+
+#historique:empty::before {
+  content: "Les réponses s'afficheront ici.";
+  color: var(--texte-doux);
+}
+
 /* ---------- Mode inverse : cartes des personnages ---------- */
 #grille-persos {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(110px, 140px));
+  justify-content: center;
   gap: 0.8rem;
-  margin: 1rem 0;
 }
 
 .carte-perso {
@@ -238,14 +325,79 @@ footer p {
 .carte-perso img {
   display: block;
   width: 100%;
-  height: 90px;
+  aspect-ratio: 1;
   object-fit: cover;
   margin-bottom: 0.4rem;
+  border-radius: 8px;
 }
 
 .carte-perso.grise {
   opacity: 0.3;
   filter: grayscale(1);
+}
+
+/* ---------- Mode inverse : proposer ou abandonner ---------- */
+#choix-perso {
+  appearance: none;
+  padding: 1rem 2.8rem 1rem 1.2rem;
+  font: inherit;
+  font-size: 1.1rem;
+  color: var(--texte);
+  background: var(--carte) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' stroke='%2300d1ff' stroke-width='2' fill='none'/></svg>") no-repeat right 1.1rem center / 12px;
+  border: 2px solid var(--bord);
+  border-radius: var(--rayon);
+  cursor: pointer;
+}
+
+#choix-perso option {
+  color: var(--texte);
+  background: var(--carte);
+}
+
+#choix-perso:hover {
+  border-color: var(--accent-2);
+}
+
+#choix-perso:focus-visible {
+  outline: 3px solid var(--accent-2);
+  outline-offset: 2px;
+}
+
+#btn-proposer {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+#btn-abandon {
+  background: transparent;
+  color: var(--texte-doux);
+}
+
+@media (max-width: 600px) {
+  #liste-questions,
+  #historique,
+  #choix-perso,
+  #btn-proposer,
+  #btn-abandon {
+    grid-column: 1 / -1;
+  }
+
+  #liste-questions {
+    height: 240px;
+  }
+
+  #historique {
+    height: 150px;
+  }
+
+  #grille-persos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .carte-perso {
+    padding: 0.4rem;
+    font-size: 0.75rem;
+  }
 }
 
 /* ---------- Mode Akinator : image du personnage propose ---------- */
@@ -257,4 +409,187 @@ footer p {
   margin: 1rem auto;
   border: 2px solid var(--bord);
   border-radius: var(--rayon);
+}
+
+/* ---------- Mode Akinator : disposition des boutons ---------- */
+body[data-page="jeu"] #zone-question,
+#zone-proposition {
+  width: min(640px, 100%);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem 2rem;
+}
+
+#zone-question > p,
+#zone-question > h2,
+#zone-proposition > h2,
+#perso-image {
+  grid-column: 1 / -1;
+}
+
+#btn-oui,
+#btn-non,
+#btn-c-est-lui,
+#btn-pas-lui {
+  width: 100%;
+}
+
+/* "Je ne sais pas" : centre sous les deux autres */
+#btn-jsp {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: 0.8rem;
+}
+
+/* Les liens de navigation restent a part des reponses */
+body[data-page="jeu"] a.button[href="/defi"] {
+  margin-top: 2.5rem;
+}
+
+body[data-page="jeu"] a.button[href="/"] {
+  margin-top: 0;
+}
+
+/* ---------- Mode Akinator : survol des reponses ---------- */
+/* La couleur remplit le bouton et un symbole apparait */
+#btn-oui,
+#btn-c-est-lui,
+#btn-non,
+#btn-pas-lui,
+#btn-jsp {
+  position: relative;
+  background-color: var(--carte);
+  background-repeat: no-repeat;
+  background-size: 0% 100%;
+  transition: background-size 0.3s ease, color var(--transition),
+    border-color var(--transition), box-shadow var(--transition);
+}
+
+#btn-oui,
+#btn-c-est-lui {
+  background-image: linear-gradient(var(--oui), var(--oui));
+  background-position: left;
+}
+
+#btn-non,
+#btn-pas-lui {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-position: right;
+}
+
+#btn-jsp {
+  background-image: linear-gradient(var(--doute), var(--doute));
+  background-position: center;
+}
+
+#btn-oui::after,
+#btn-c-est-lui::after,
+#btn-non::after,
+#btn-pas-lui::after,
+#btn-jsp::after {
+  position: absolute;
+  top: 50%;
+  right: 1.1rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(-50%) scale(0);
+  transition: opacity var(--transition), transform 0.3s ease;
+}
+
+#btn-oui::after,
+#btn-c-est-lui::after {
+  content: "\2713" / "";
+}
+
+#btn-non::after,
+#btn-pas-lui::after {
+  content: "\2715" / "";
+}
+
+#btn-jsp::after {
+  content: "?" / "";
+}
+
+/* Seulement avec une souris : sur telephone, le survol resterait bloque */
+@media (hover: hover) {
+  #btn-oui:hover,
+  #btn-c-est-lui:hover,
+  #btn-non:hover,
+  #btn-pas-lui:hover,
+  #btn-jsp:hover {
+    background-size: 100% 100%;
+    color: var(--fond);
+  }
+
+  #btn-oui:hover::after,
+  #btn-c-est-lui:hover::after,
+  #btn-non:hover::after,
+  #btn-pas-lui:hover::after,
+  #btn-jsp:hover::after {
+    opacity: 1;
+    transform: translateY(-50%) scale(1);
+  }
+
+  #btn-oui:hover,
+  #btn-c-est-lui:hover {
+    border-color: var(--oui);
+    box-shadow: 0 0 22px rgba(46, 229, 157, 0.45);
+    animation: dire-oui 0.5s ease;
+  }
+
+  #btn-non:hover,
+  #btn-pas-lui:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 22px rgba(255, 70, 85, 0.5);
+    animation: dire-non 0.5s ease;
+  }
+
+  #btn-jsp:hover {
+    border-color: var(--doute);
+    box-shadow: 0 0 22px rgba(255, 194, 71, 0.45);
+    animation: hesiter 0.8s ease;
+  }
+}
+
+/* Hoche la tete, de haut en bas */
+@keyframes dire-oui {
+  0%, 100% { transform: translateY(-2px); }
+  25%, 75% { transform: translateY(5px); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* Fait non de la tete, de gauche a droite */
+@keyframes dire-non {
+  0%, 100% { transform: translate(0, -2px); }
+  20%, 60% { transform: translate(-7px, -2px); }
+  40%, 80% { transform: translate(7px, -2px); }
+}
+
+/* Penche d'un cote puis de l'autre */
+@keyframes hesiter {
+  0%, 100% { transform: translateY(-2px) rotate(0); }
+  30%      { transform: translateY(-2px) rotate(-3deg); }
+  70%      { transform: translateY(-2px) rotate(3deg); }
+}
+
+/* Pas de mouvement si le joueur l'a desactive sur son appareil */
+@media (prefers-reduced-motion: reduce) {
+  #btn-oui:hover,
+  #btn-c-est-lui:hover,
+  #btn-non:hover,
+  #btn-pas-lui:hover,
+  #btn-jsp:hover {
+    animation: none;
+  }
+}
+
+@media (max-width: 600px) {
+  body[data-page="jeu"] #zone-question {
+    gap: 1rem;
+  }
+
+  #zone-proposition {
+    grid-template-columns: 1fr;
+  }
 }
