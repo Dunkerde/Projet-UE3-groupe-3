@@ -2,7 +2,7 @@
 
 ![CI](https://github.com/Dunkerde/Projet-UE3-groupe-3/actions/workflows/ci.yml/badge.svg)
 
-> Dernière mise à jour : **31/12/2026**
+> Dernière mise à jour : **01/01/2027**
 
 ## Présentation du projet
 
@@ -57,7 +57,7 @@ Une fois la V1 fusionnée sur `main` :
 | Ulysse Sonnet | `Dunkerde` | Personne 3 — Front, CI/CD et README | Pages HTML, CSS, JavaScript, pipeline CI/CD, README | `feature/front-js` |
 | Ali | `aliguardia` | Personne 4 — Mode inverse | Routes du mode inverse et leurs tests, images et descriptions des 20 personnages | `feature/mode-inverse` |
 
-## Avancement au 31/12/2026
+## Avancement au 01/01/2027
 
 Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 
@@ -70,7 +70,7 @@ Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 | Page d'accueil et routes `/`, `/jeu` et `/defi` | Ulysse, Shaine | ✅ Fait |
 | CI étape 1 : Gitleaks, Flake8, Bandit, pip-audit | Ulysse | ✅ Fait |
 | Algorithme : filtrage des personnages | Shaine | 🚧 En cours, sur `feature/back-algo` |
-| Images et descriptions des 20 personnages | Ali | 🚧 En cours : les 20 images sont prêtes, les descriptions restent à écrire |
+| Images et descriptions des 20 personnages | Ali | 🚧 En cours : les 20 images et les 20 descriptions sont prêtes, les descriptions restent à ajouter à la base |
 
 ### Phase 2 — Première partie jouable
 
@@ -90,8 +90,8 @@ Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 | Routes du mode inverse et leurs tests | Ulysse, Ali | 🚧 En cours : les 4 routes et leurs 3 tests sont faits avec 3 personnages, la base est à brancher |
 | Page `defi.html` et JavaScript du mode inverse | Ulysse | ✅ Fait |
 | Brancher `defi.html` sur l'API | Ulysse | 🚧 En cours : les 4 routes du mode inverse sont branchées, les listes de questions et de personnages attendent le CRUD |
-| CI étape 2 : Trivy, Syft & Grype, ZAP | Ulysse | ⏳ À faire |
-| CSS des pages | Ulysse | 🚧 En cours : le CSS de base et les cartes du mode inverse sont faits |
+| CI étape 2 : Trivy, Syft & Grype, ZAP | Ulysse | ✅ Fait |
+| CSS des pages | Ulysse | ✅ Fait |
 
 ## Prochaines étapes
 
@@ -104,7 +104,7 @@ Le chemin critique passe par la phase 2 : chaque tâche débloque la suivante.
 | 3 | Brancher `jeu.html` sur l'API | Ulysse | Partie jouable | À définir avec le groupe |
 | 4 | Jouer une partie complète sur `Dev` | Tous | Phase 3 | À définir avec le groupe |
 | Après l'étape 1 | Brancher le mode inverse sur la base | Ulysse, Ali | Mode inverse avec les 20 personnages | À définir avec le groupe |
-| En parallèle | Images et descriptions des personnages | Ali | Alexis, Ulysse | À définir avec le groupe |
+| En parallèle | Ajouter les descriptions des personnages à la base | Ali | Alexis, Ulysse | À définir avec le groupe |
 
 ## Organisation et vérifications
 
@@ -132,8 +132,8 @@ feature/*  ──►  Dev  ──►  main
 | Failles dans le code | Bandit | CI automatique |
 | Failles dans les dépendances | pip-audit | CI automatique |
 | Tests du mode inverse, puis de l'algorithme | pytest | CI automatique |
-| Failles de l'image Docker | Trivy, Syft & Grype | CI automatique (étape 2) |
-| Attaque de l'application en marche | ZAP | CI automatique (étape 2) |
+| Failles de l'image Docker | Trivy, Syft & Grype | CI automatique |
+| Analyse de l'application en marche | ZAP | CI automatique |
 
 Une Pull Request n'est fusionnée que si **la CI est verte** et **un autre membre l'a validée**.
 
@@ -274,11 +274,11 @@ La pipeline est dans `.github/workflows/ci.yml`. Elle se lance à chaque push et
 | SAST | Bandit | failles dans le code Python (SQL en f-string, `debug=True`…) | oui |
 | SCA | pip-audit | failles connues dans les dépendances | oui |
 | Tests | pytest | tous les tests du dossier `tests/` : mode inverse pour l'instant, algorithme et CRUD ensuite | oui |
-| Image | Trivy, Syft & Grype | failles de l'image Docker, inventaire (SBOM) | oui |
-| DAST | ZAP | attaque l'application pendant qu'elle tourne | non, produit un rapport |
+| Image | Trivy, Syft & Grype | failles de l'image Docker, inventaire (SBOM) | oui, dès qu'une faille élevée ou critique a un correctif |
+| DAST | ZAP | visite les trois pages pendant que l'application tourne et signale les protections manquantes | non, produit un rapport |
 | CD | Docker Hub | publie l'image (facultatif, `main` seulement) | — |
 
-Les jobs Image et DAST ne tournent que si les contrôles du code sont verts. Le SBOM et le rapport ZAP sont téléchargeables dans les artefacts de chaque run.
+Le job Image ne tourne que si les contrôles du code sont verts, et le job DAST seulement si le job Image est vert. Le SBOM (`inventaire-akinator.spdx.json`) et le rapport ZAP (`rapport-site`) sont téléchargeables dans les artefacts de chaque run.
 
 ## Risques de sécurité
 
@@ -287,11 +287,12 @@ Les jobs Image et DAST ne tournent que si les contrôles du code sont verts. Le 
 | Fuite de mots de passe ou de clés | Secrets dans `.env` (ignoré par Git), Gitleaks sur tout l'historique |
 | Injection SQL | Requêtes toujours paramétrées (`%s`), jamais en f-string ; Bandit le vérifie |
 | Triche en lisant le cookie de session | La session ne contient qu'un identifiant de partie ; le personnage secret reste côté serveur et n'est jamais envoyé avant la fin |
-| Injection de code dans la page (XSS) | Le JavaScript affiche les textes avec `textContent`, jamais `innerHTML` |
+| Injection de code dans la page (XSS) | Le JavaScript affiche les textes avec `textContent`, jamais `innerHTML` ; l'en-tête `Content-Security-Policy` n'autorise que les scripts du site |
+| Site affiché dans le cadre d'un autre site (clickjacking) | En-têtes `X-Frame-Options: DENY` et `frame-ancestors 'none'` |
 | Mode debug activé en production | Pas de `debug=True` en dur ; le mode debug est lu depuis l'environnement |
 | Tirage du personnage secret prévisible | `secrets.choice` au lieu de `random.choice` |
-| Dépendances ou image vulnérables | pip-audit, Trivy et Grype à chaque PR |
-| Actions GitHub modifiées par un tiers | Droits du jeton limités à la lecture ; à terme, actions épinglées par hash de commit |
+| Dépendances ou image vulnérables | pip-audit, Trivy et Grype à chaque PR ; pip est retiré de l'image une fois les paquets installés |
+| Actions GitHub modifiées par un tiers | Droits du jeton limités à la lecture ; Trivy, Syft, Grype et ZAP sont épinglés par hash de commit, les autres actions le seront à terme |
 | Modification de la base par n'importe qui | Routes CRUD ouvertes en V1 ; la connexion admin est prévue en V2 |
 
 ## Vérifier que l'application marche
@@ -314,12 +315,14 @@ Dans le navigateur, l'onglet **Réseau** des outils de développement montre cha
 | Les boutons menaient à `../templates/jeu.html` et donnaient une erreur 404 : Flask ne donne pas accès au dossier `templates/` | Ajout des routes `/jeu` et `/defi` dans `App.py`, et liens vers ces routes |
 | Le front dépendait de l'API, qui n'était pas encore prête | La fonction `api()` renvoie de fausses réponses au format prévu ; il n'y a que cette fonction à changer, c'est déjà fait pour le mode inverse |
 | Avec le bouton Rejouer, les clics risquaient d'être branchés plusieurs fois et d'envoyer plusieurs réponses | Les boutons sont branchés une seule fois au chargement, à part de `initJeu()` |
+| Trivy a trouvé 5 failles élevées dans l'image Docker, toutes dans des copies de paquets fournies avec pip | pip ne sert qu'à construire l'image : le `Dockerfile` le désinstalle après l'installation des paquets |
+| Le premier rapport ZAP signalait 2 alertes moyennes : pas de `Content-Security-Policy` ni de protection contre le clickjacking | Trois en-têtes de sécurité ajoutés à chaque réponse dans `App.py` ; il ne reste que des alertes faibles |
 
 ## Améliorations possibles
 
 - Les options prévues pour la V2 : espace d'administration, statistiques de parties, ajout de personnages depuis le mode inverse.
 - Plus de personnages et de jeux.
-- Épingler les actions GitHub par hash de commit plutôt que par tag.
+- Épingler aussi les dernières actions GitHub (`checkout`, `setup-python`, `gitleaks-action`) par hash de commit plutôt que par tag.
 - Garder les parties en cours dans la base ou dans Redis, pour ne pas les perdre au redémarrage et pouvoir lancer plusieurs workers.
 
 ## Sources des images
