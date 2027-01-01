@@ -70,7 +70,7 @@ Une tâche est « Fait » quand elle est fusionnée sur `Dev`.
 | Page d'accueil et routes `/`, `/jeu` et `/defi` | Ulysse, Shaine | ✅ Fait |
 | CI étape 1 : Gitleaks, Flake8, Bandit, pip-audit | Ulysse | ✅ Fait |
 | Algorithme : filtrage des personnages | Shaine | 🚧 En cours, sur `feature/back-algo` |
-| Images et descriptions des 20 personnages | Ali | ⏳ À faire |
+| Images et descriptions des 20 personnages | Ali | 🚧 En cours : les 20 images sont prêtes, les descriptions restent à écrire |
 
 ### Phase 2 — Première partie jouable
 
@@ -321,6 +321,19 @@ Dans le navigateur, l'onglet **Réseau** des outils de développement montre cha
 - Plus de personnages et de jeux.
 - Épingler les actions GitHub par hash de commit plutôt que par tag.
 - Garder les parties en cours dans la base ou dans Redis, pour ne pas les perdre au redémarrage et pouvoir lancer plusieurs workers.
+
+## Sources des images
+
+Les images des personnages viennent des sites officiels. Elles restent la propriété de leurs studios et sont utilisées ici dans un cadre scolaire, sans but commercial. Elles ont été recadrées en 400 × 400 pixels.
+
+| Jeu | Personnages | Source |
+|---|---|---|
+| Valorant (Riot Games) | Jett, Sage, Phoenix, Sova, Viper | [Agents](https://playvalorant.com/fr-fr/agents/) |
+| Apex Legends (Electronic Arts) | Wraith, Pathfinder, Lifeline, Caustic, Octane | [Personnages](https://www.ea.com/games/apex-legends/apex-legends/characters-hub) |
+| Rainbow Six Siege (Ubisoft) | Ash, Twitch, Doc, Jäger, Caveira | [Ash](https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators/ash), [Twitch](https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators/twitch), [Doc](https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators/doc), [Jäger](https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators/jager), [Caveira](https://www.ubisoft.com/en-us/game/rainbow-six/siege/game-info/operators/caveira) |
+| Call of Duty (Activision) | Price, Soap, Gaz | [Modern Warfare II](https://www.callofduty.com/modernwarfare2/home) |
+| Call of Duty (Activision) | Ghost | [Blog Activision, février 2020](https://blog.activision.com/content/atvi/activision/atvi-touchui/web/en_ca/blog/call-of-duty/2020-02/Ghost-joins-the-Coalition-Operators-of-Call-of-Duty-Modern-Warfare) |
+| Call of Duty (Activision) | Farah | [Blog Activision, septembre 2020](https://blog.activision.com/call-of-duty/2020-09/Modern-Warfare-Campaign-hero-Farah-and-series-veteran-Nikolai-arrive-in-the-Season-Six-Battle-Pass) |
 
 ## Usage de l'IA
 
