@@ -10,6 +10,20 @@ app.config.from_object(Config)
 app.register_blueprint(inverse_bp)
 
 
+@app.after_request
+def ajouter_entetes(reponse):
+    reponse.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "img-src 'self' data:; "
+        "frame-ancestors 'none'; "
+        "form-action 'self'; "
+        "base-uri 'self'"
+    )
+    reponse.headers["X-Frame-Options"] = "DENY"
+    reponse.headers["X-Content-Type-Options"] = "nosniff"
+    return reponse
+
+
 @app.route("/")
 def accueil():
     return render_template("main.html")
